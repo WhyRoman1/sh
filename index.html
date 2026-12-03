@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050E10">
+  <meta name="format-detection" content="telephone=no">
+  <title>Stretch House Томск — студия растяжки</title>
+  <meta name="description" content="Студия растяжки Stretch House в Томске (ул. 79-й Гвардейской Дивизии, 12). Только для девушек. Контакты, запись и маршрут.">
+  <meta property="og:title" content="Stretch House Томск — студия растяжки">
+  <meta property="og:description" content="ул. 79-й Гвардейской Дивизии, 12 · Только для девушек · Этому городу нужно больше счастливых женщин">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 68 68%27%3E%3Crect width=%2768%27 height=%2768%27 rx=%2716%27 fill=%27%23050E10%27/%3E%3Ctext x=%2734%27 y=%2748%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2742%27 fill=%27%2361FFFA%27%3EH%3C/text%3E%3C/svg%3E">
+  <style>
+:root {
+--bg: #050E10;
+--card-bg: rgba(10, 27, 30, 0.84);
+--card-border: rgba(97, 255, 250, 0.15);
+--cyan: #61FFFA;
+--cyan-soft: rgba(97, 255, 250, 0.12);
+--text: #F5FAFA;
+--muted: #98B6B8;
+--btn-bg: rgba(255, 255, 255, 0.045);
+--btn-hover: rgba(97, 255, 250, 0.085);
+--btn-border: rgba(255, 255, 255, 0.10);
+}
+*, *::before, *::after {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+}
+html, body {
+width: 100%;
+min-height: 100vh;
+min-height: 100dvh;
+background-color: var(--bg);
+color: var(--text);
+font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+-webkit-font-smoothing: antialiased;
+overflow-x: hidden;
+}
+body {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+background-image:
+radial-gradient(110% 55% at 50% 0%, rgba(15, 115, 112, 0.36) 0%, rgba(5, 14, 16, 0) 72%),
+radial-gradient(90% 50% at 50% 100%, rgba(97, 255, 250, 0.09) 0%, rgba(5, 14, 16, 0) 70%);
+padding:
+max(18px, env(safe-area-inset-top))
+max(14px, env(safe-area-inset-right))
+max(22px, env(safe-area-inset-bottom))
+max(14px, env(safe-area-inset-left));
+}
+.shell {
+width: 100%;
+max-width: 440px;
+background: linear-gradient(180deg, rgba(13, 34, 38, 0.86) 0%, rgba(6, 18, 20, 0.94) 100%);
+border: 1px solid var(--card-border);
+border-radius: 28px;
+padding: 26px 20px 22px;
+box-shadow:
+0 22px 54px rgba(0, 0, 0, 0.55),
+inset 0 1px 0 rgba(255, 255, 255, 0.08);
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+}
+.brand {
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+margin-bottom: 20px;
+}
+.brand-logo {
+width: 100%;
+max-width: 278px;
+height: auto;
+display: block;
+filter: drop-shadow(0 4px 18px rgba(97, 255, 250, 0.14));
+}
+.meta-wrap {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+margin-top: 15px;
+width: 100%;
+}
+.loc-pill{
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+font-size: 12.3px;
+line-height: 1.35;
+color: #D7EAEA;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.09);
+border-radius: 999px;
+padding: 6px 11px;
+max-width: 100%;
+}
+.loc-pill svg {
+width: 14px;
+height: 14px;
+flex-shrink: 0;
+color: var(--cyan);
+}
+.girls-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-size: 11.5px;
+font-weight: 600;
+letter-spacing: 0.04em;
+text-transform: uppercase;
+color: var(--cyan);
+background: rgba(97, 255, 250, 0.09);
+border: 1px solid rgba(97, 255, 250, 0.26);
+border-radius: 999px;
+padding: 4px 12px;
+}
+.girls-dot {
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background: var(--cyan);
+box-shadow: 0 0 8px var(--cyan);
+}
+/* Акцентная промо-карточка выставки (показывается только при первом визите) */
+.promo-card {
+position: relative;
+overflow: hidden;
+background: linear-gradient(145deg, rgba(20, 74, 76, 0.62) 0%, rgba(9, 36, 39, 0.88) 100%);
+border: 1px solid rgba(97, 255, 250, 0.42);
+border-radius: 20px;
+padding: 16px 16px 15px;
+margin-bottom: 16px;
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), 0 0 24px rgba(97, 255, 250, 0.08);
+}
+.promo-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.07em;
+text-transform: uppercase;
+color: var(--cyan);
+background: rgba(97, 255, 250, 0.13);
+border: 1px solid rgba(97, 255, 250, 0.28);
+border-radius: 999px;
+padding: 4px 10px;
+margin-bottom: 10px;
+}
+.promo-text {
+font-size: 13.5px;
+line-height: 1.45;
+color: #E5F5F5;
+margin-bottom: 13px;
+}
+.promo-btn {
+position: relative;
+overflow: hidden;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 9px;
+width: 100%;
+min-height: 52px;
+padding: 12px 16px;
+border-radius: 14px;
+background: var(--cyan);
+color: #041B1D;
+font-size: 15px;
+font-weight: 750;
+text-decoration: none;
+box-shadow: 0 6px 20px rgba(97, 255, 250, 0.28);
+transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.promo-btn::after {
+content: "";
+position: absolute;
+top: 0;
+left: -120%;
+width: 65%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+transform: skewX(-22deg);
+animation: sheen 3.6s ease-in-out infinite;
+}
+@keyframes sheen {
+0%, 58% { left: -120%; }
+100% { left: 165%; }
+}
+.promo-btn:active {
+transform: scale(0.982);
+}
+.promo-btn svg {
+width: 19px;
+height: 19px;
+flex-shrink: 0;
+}
+/* Компактные статусы после клика и в течение 10 минут */
+.promo-mini {
+display: none;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 6px 10px;
+background: rgba(97, 255, 250, 0.08);
+border: 1px solid rgba(97, 255, 250, 0.24);
+border-radius: 14px;
+padding: 10px 13px;
+margin-bottom: 14px;
+font-size: 12.5px;
+line-height: 1.35;
+color: #D9F4F3;
+}
+.promo-mini a {
+color: var(--cyan);
+font-weight: 600;
+text-decoration: underline;
+text-underline-offset: 3px;
+white-space: nowrap;
+}
+.is-hidden {
+display: none !important;
+}
+/* Список 4 основных кнопок связи */
+.links {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.link-btn {
+display: flex;
+align-items: center;
+gap: 13px;
+width: 100%;
+min-height: 64px;
+padding: 11px 14px;
+background: var(--btn-bg);
+border: 1px solid var(--btn-border);
+border-radius: 18px;
+color: var(--text);
+text-decoration: none;
+transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.link-btn:hover {
+background: var(--btn-hover);
+border-color: rgba(97, 255, 250, 0.30);
+}
+.link-btn:active {
+transform: scale(0.985);
+background: rgba(97, 255, 250, 0.11);
+}
+.link-icon {
+width: 42px;
+height: 42px;
+border-radius: 13px;
+background: rgba(97, 255, 250, 0.10);
+border: 1px solid rgba(97, 255, 250, 0.20);
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+color: var(--cyan);
+}
+.link-icon svg {
+width: 21px;
+height: 21px;
+}
+.link-body {
+flex: 1;
+min-width: 0;
+display: flex;
+flex-direction: column;
+gap: 2px;
+}
+.link-title {
+font-size: 15px;
+font-weight: 650;
+line-height: 1.25;
+color: #FFFFFF;
+}
+.link-sub {
+font-size: 12.2px;
+line-height: 1.32;
+color: var(--muted);
+}
+.link-arrow {
+color: rgba(255, 255, 255, 0.36);
+flex-shrink: 0;
+display: flex;
+align-items: center;
+transition: transform 0.16s ease, color 0.16s ease;
+}
+.link-btn:hover .link-arrow {
+color: var(--cyan);
+transform: translateX(2px);
+}
+.link-arrow svg {
+width: 18px;
+height: 18px;
+}
+/* Подвал с монограммой H и слоганом */
+.footer {
+margin-top: 22px;
+padding-top: 16px;
+border-top: 1px solid rgba(255, 255, 255, 0.07);
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+gap: 9px;
+}
+.mono-svg {
+width: 28px;
+height: auto;
+opacity: 0.88;
+}
+.slogan {
+font-size: 12px;
+line-height: 1.42;
+color: #84A6A9;
+max-width: 260px;
+letter-spacing: 0.01em;
+}
+@media (max-width: 355px) {
+.shell {
+padding: 20px 14px 18px;
+border-radius: 22px;
+}
+.brand-logo {
+max-width: 236px;
+}
+.loc-pill {
+font-size: 11.8px;
+padding: 5px 10px;
+}
+.link-btn {
+padding: 10px 11px;
+gap: 10px;
+}
+.link-icon {
+width: 38px;
+height: 38px;
+}
+.link-title {
+font-size: 14px;
+}
+.link-sub {
+font-size: 11.4px;
+}
+}
+</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <svg class="brand-logo" viewBox="0 0 1600 272" role="img" aria-label="Студия растяжки Stretch House"><path fill="#FFFFFF" fill-rule="evenodd" d="M205 92C197 92 189 90 182 86 175 82 170 77 166 70 163 63 161 55 161 46 161 37 163 29 166 22 170 15 175 10 182 6 189 2 197 0 205 0 217 0 227 3 234 9 242 15 247 23 249 34L226 34C224 30 221 27 218 25 215 23 211 22 206 22 200 22 195 24 190 29 186 33 184 39 184 46 184 53 186 59 190 63 195 68 200 70 206 70 211 70 215 69 219 66 222 64 225 61 227 57L249 57C247 67 242 76 235 82 227 89 217 92 205 92ZM321 22L300 22 300 91 276 91 276 22 255 22 255 1 321 1 321 22ZM408 1L408 2 377 70C375 75 373 79 370 82 367 85 364 88 360 89 356 91 351 92 346 92 343 92 340 92 338 91 335 91 332 90 329 89L334 71C336 71 337 72 339 72 340 72 341 73 343 73 346 73 348 72 350 71 352 70 353 68 355 65L357 61 324 2 324 1 350 1 368 36 369 36 383 1 408 1ZM494 71L494 110 472 110 472 91 425 91 425 110 403 110 403 71 412 71C413 69 414 67 415 64 416 62 416 59 417 55L423 1 485 1 485 71 494 71ZM440 56C439 62 438 67 436 72L462 72 462 21 443 21 440 56ZM586 1L586 91 563 91 563 61 563 46 517 91 509 91 509 1 533 1 533 29 532 45 579 1 586 1ZM674 1L674 91 650 91 650 63 638 63 624 91 599 91 599 89 616 59C611 57 608 53 605 48 602 44 601 39 601 33 601 27 602 22 605 18 607 13 611 9 616 6 621 3 626 1 633 1L674 1ZM636 22C632 22 630 23 628 25 626 27 625 29 625 32 625 35 626 38 628 40 630 42 632 44 636 44L651 44 651 22 636 22ZM762 1C769 1 775 3 780 5 785 8 789 12 792 17 794 22 796 27 796 34 796 40 794 46 792 51 789 56 785 59 780 62 775 65 769 66 762 66L747 66 747 91 723 91 723 1 762 1ZM760 46C764 46 767 45 769 43 771 40 772 37 772 34 772 30 771 27 769 25 767 23 764 22 760 22L747 22 747 46 760 46ZM886 89L886 91 861 91 856 79 823 79 818 91 793 91 793 89 834 1 845 1 886 89ZM831 59L848 59 840 37 831 59ZM933 92C924 92 916 90 909 86 903 82 897 77 894 70 890 63 888 55 888 46 888 37 890 29 894 22 897 15 903 10 909 6 916 2 924 0 933 0 944 0 954 3 961 9 969 15 974 23 976 34L953 34C951 30 949 27 945 25 942 23 938 22 934 22 927 22 922 24 918 29 914 33 912 39 912 46 912 53 914 59 918 63 922 68 927 70 934 70 938 70 942 69 946 66 949 64 952 61 954 57L977 57C974 67 970 76 962 82 954 89 945 92 933 92ZM1048 22L1027 22 1027 91 1003 91 1003 22 982 22 982 1 1048 1 1048 22ZM1127 1L1127 91 1103 91 1103 63 1091 63 1077 91 1053 91 1053 89 1069 59C1064 57 1061 53 1058 48 1056 44 1054 39 1054 33 1054 27 1055 22 1058 18 1060 13 1064 9 1069 6 1074 3 1080 1 1086 1L1127 1ZM1089 22C1085 22 1083 23 1081 25 1079 27 1078 29 1078 32 1078 35 1079 38 1081 40 1083 42 1086 44 1089 44L1104 44 1104 22 1089 22ZM1263 89L1263 91 1237 91 1222 55C1220 55 1217 55 1214 55L1213 55 1213 91 1189 91 1189 55 1188 55C1185 55 1182 55 1179 55L1164 91 1139 91 1139 89 1159 46C1154 42 1150 36 1148 28 1146 21 1145 12 1145 1L1169 1C1169 13 1170 21 1173 27 1176 32 1182 35 1189 35L1189 1 1213 1 1213 35 1213 35C1220 35 1226 32 1229 27 1232 21 1233 13 1233 1L1256 1C1256 12 1255 21 1253 28 1251 36 1248 42 1243 46L1263 89ZM1350 89L1350 91 1325 91 1309 55C1306 55 1304 55 1302 55L1298 55 1298 91 1275 91 1275 1 1298 1 1298 35 1300 35C1308 35 1313 32 1316 27 1319 21 1321 13 1321 1L1344 1C1344 12 1343 21 1341 29 1338 36 1335 42 1329 47L1350 89ZM1439 1L1439 91 1416 91 1416 61 1416 46 1370 91 1362 91 1362 1 1386 1 1386 29 1385 45 1432 1 1439 1Z"/><path fill="#61FFFA" fill-rule="evenodd" d="M49 271C49 271 48 271 47 271L47 252C76 252 83 231 72 220 66 214 58 214 49 214 18 213 3 204 0 178L18 178C18 178 19 190 31 194 45 199 68 193 85 209 90 214 95 220 96 231 96 251 79 271 49 271ZM92 173L73 173C70 158 55 157 50 157 49 157 49 157 49 157L49 139C90 140 92 170 92 173ZM189 271L171 271 171 141 230 141 230 161 189 161 189 271ZM151 161L130 161 130 141 151 141 151 161ZM359 271L335 271 280 204 306 204C323 204 332 192 332 181 332 170 325 160 302 160L285 160 282 160 264 141 307 141C332 141 352 159 352 181 352 203 341 216 318 222L359 271ZM470 271L389 271 389 251 470 251 470 271ZM470 215L408 215 389 196 470 196 470 215ZM470 161L408 161 389 141 470 141 470 161ZM563 271L545 271 545 141 604 141 604 161 563 161 563 271ZM525 161L504 161 504 141 525 141 525 161ZM712 271C668 271 636 252 636 207 636 170 666 140 704 140 706 140 709 140 712 141L712 158C711 158 710 158 709 158 679 158 655 180 655 207 655 241 681 252 712 252L712 271ZM848 271L830 271 830 141 848 141 848 271ZM772 271L754 271 754 141 772 141 772 271ZM812 209L791 209 791 189 812 189 812 209ZM1048 271L1030 271 1030 141 1048 141 1048 271ZM972 271L954 271 954 141 972 141 972 271ZM1012 209L991 209 991 189 1012 189 1012 209ZM1155 272C1118 272 1088 242 1088 206 1088 169 1118 140 1155 140 1192 140 1222 169 1222 206 1222 242 1192 272 1155 272ZM1155 159C1129 159 1108 180 1108 206 1108 231 1129 252 1155 252 1181 252 1202 231 1202 206 1202 180 1181 159 1155 159ZM1292 269C1270 263 1260 252 1260 229L1260 141 1278 141 1278 214C1278 227 1276 243 1292 249L1292 269ZM1324 269L1324 249C1340 243 1338 227 1338 214L1338 141 1356 141 1356 229C1356 252 1346 263 1324 269ZM1437 271C1436 271 1435 271 1435 271L1435 252C1464 252 1471 231 1459 220 1454 214 1446 214 1436 214 1405 213 1390 204 1388 178L1406 178C1406 178 1406 190 1418 194 1433 199 1455 193 1473 209 1478 214 1483 220 1483 231 1484 251 1466 271 1437 271ZM1479 173L1460 173C1458 158 1443 157 1438 157 1437 157 1436 157 1436 157L1436 139C1477 140 1479 170 1479 173ZM1600 271L1520 271 1520 251 1600 251 1600 271ZM1600 215L1538 215 1520 196 1600 196 1600 215ZM1600 161L1538 161 1520 141 1600 141 1600 161Z"/></svg>
+      <div class="meta-wrap">
+        <div class="loc-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>г.&nbsp;Томск · ул.&nbsp;79&#8209;й Гвардейской Дивизии,&nbsp;12</span>
+        </div>
+        <div class="girls-badge">
+          <span class="girls-dot" aria-hidden="true"></span>
+          <span>Только для девушек</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Разовая промо-карточка подарка с выставки -->
+    <section id="promo-card" class="promo-card" aria-label="Подарок с выставки">
+      <div class="promo-badge">✦ Подарок с выставки</div>
+      <p class="promo-text">Нажми кнопку ниже — откроется чат с администратором и уже готовым сообщением «Привет, я за подарком»</p>
+      <a id="gift-btn" class="promo-btn" href="https://t.me/shtsk79?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D1%8F%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BA%D0%BE%D0%BC" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="8" width="18" height="4" rx="1"/>
+          <path d="M12 8v13"/>
+          <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+          <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>
+        </svg>
+        <span>Забрать подарок в Telegram</span>
+      </a>
+    </section>
+
+    <!-- Статус сразу после нажатия -->
+    <div id="promo-claimed-now" class="promo-mini" role="status">
+      <span>Сообщение для подарка открыто в Telegram ✓</span>
+      <a id="gift-again-now" href="https://t.me/shtsk79?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D1%8F%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BA%D0%BE%D0%BC" target="_blank" rel="noopener">открыть ещё раз</a>
+    </div>
+
+    <!-- Подстраховка при повторном открытии в первые 10 минут -->
+    <div id="promo-retry-soon" class="promo-mini">
+      <span>Не успела отправить?</span>
+      <a id="gift-again-soon" href="https://t.me/shtsk79?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D1%8F%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BA%D0%BE%D0%BC" target="_blank" rel="noopener">Открыть чат с подарком ещё раз</a>
+    </div>
+
+    <!-- 4 основные кнопки связи -->
+    <nav class="links" aria-label="Способы связи со студией">
+      <a class="link-btn" href="https://t.me/shtsk79" target="_blank" rel="noopener">
+        <span class="link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m21.5 3.5-19 7.5 7 2.8 2.8 6.7 3.7-4.3 4.3 3.3 1.2-16Z"/>
+            <path d="m9.5 13.8 12-10.3"/>
+          </svg>
+        </span>
+        <span class="link-body">
+          <span class="link-title">Telegram администратора</span>
+          <span class="link-sub">@shtsk79 · задать вопрос или записаться</span>
+        </span>
+        <span class="link-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+      </a>
+
+      <a class="link-btn" href="https://max.ru/join/HFkQ5Nhj4EhqYjBES22zNqoG5ApEd429TZ2097382m0" target="_blank" rel="noopener">
+        <span class="link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+            <path d="M8.5 14V10l3.5 2.8L15.5 10v4"/>
+          </svg>
+        </span>
+        <span class="link-body">
+          <span class="link-title">Написать в MAX</span>
+          <span class="link-sub">+7 (913) 868-58-48 · мы в мессенджере MAX</span>
+        </span>
+        <span class="link-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+      </a>
+
+      <a class="link-btn" href="https://2gis.ru/tomsk/geo/70000001083322811?inv_by=65353eb5dbcb49d389fc5551238099e3&amp;inv_ts=1796235633" target="_blank" rel="noopener">
+        <span class="link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s7-5.6 7-12a7 7 0 1 0-14 0c0 6.4 7 12 7 12Z"/>
+            <circle cx="12" cy="10" r="2.6"/>
+          </svg>
+        </span>
+        <span class="link-body">
+          <span class="link-title">Мы в 2ГИС</span>
+          <span class="link-sub">ул. 79-й Гв. Дивизии, 12 · маршрут и отзывы</span>
+        </span>
+        <span class="link-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+      </a>
+
+      <a class="link-btn" href="tel:+79138685848">
+        <span class="link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.1 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9Z"/>
+          </svg>
+        </span>
+        <span class="link-body">
+          <span class="link-title">Позвонить в студию</span>
+          <span class="link-sub">+7 (913) 868-58-48 · пн–пт 9–22, сб–вс 10–20</span>
+        </span>
+        <span class="link-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </span>
+      </a>
+    </nav>
+
+    <footer class="footer">
+      <svg class="mono-svg" viewBox="0 0 645 626" aria-hidden="true"><path fill="#FFFFFF" fill-rule="evenodd" d="M197 3L197 9C197 9 143 1 143 45 143 77 143 230 143 312L143 366C241 365 333 393 336 505 336 518 351 517 351 517L351 520 293 520 293 517C293 517 308 518 309 505 311 410 221 389 143 390L142 390C142 468 142 556 142 579 142 624 197 616 197 616L197 625 0 625 0 618C0 618 55 626 54 582 54 550 54 396 54 314 54 232 54 78 54 45 55 1 0 9 0 9L0 3 197 3 197 3ZM448 625L448 616C448 616 502 624 502 580 502 548 502 395 502 314L502 258C403 259 312 231 309 118 308 105 293 107 293 107L293 103 351 103 351 107C351 107 336 105 336 118 333 214 424 235 502 234L502 234C502 156 502 68 502 44 503 0 448 8 448 8L448 3 645 3 645 9C645 9 590 1 590 45 590 77 590 232 590 314 590 396 590 550 590 582 590 626 645 618 645 618L645 625 448 625 448 625Z"/></svg>
+      <p class="slogan">Этому городу нужно больше счастливых женщин</p>
+    </footer>
+  </main>
+
+  <script>
+    const PROMO_CONFIG = {
+      enabled: true, // Поставь false, когда акция выставки закончится — карточка подарка скроется у всех!
+      untilDate: null, // Или укажи дату окончания по Томску, напр. "2026-12-31T23:59:59+07:00"
+      telegramUser: "shtsk79",
+      prefillText: "Привет, я за подарком",
+      storageKey: "sh_tomsk_gift_claimed_v1"
+    };
+
+    (function initPromo() {
+      var promoCard = document.getElementById("promo-card");
+      var claimedNow = document.getElementById("promo-claimed-now");
+      var retrySoon = document.getElementById("promo-retry-soon");
+      var giftBtn = document.getElementById("gift-btn");
+      var againNow = document.getElementById("gift-again-now");
+      var againSoon = document.getElementById("gift-again-soon");
+
+      var giftHref = "https://t.me/" + encodeURIComponent(PROMO_CONFIG.telegramUser) +
+        "?text=" + encodeURIComponent(PROMO_CONFIG.prefillText);
+      giftBtn.href = giftHref;
+      againNow.href = giftHref;
+      againSoon.href = giftHref;
+
+      var isExpired = PROMO_CONFIG.untilDate && (Date.now() > Date.parse(PROMO_CONFIG.untilDate));
+      if (!PROMO_CONFIG.enabled || isExpired) {
+        promoCard.classList.add("is-hidden");
+        return;
+      }
+
+      var claimedAt = 0;
+      try {
+        claimedAt = parseInt(localStorage.getItem(PROMO_CONFIG.storageKey) || "0", 10) || 0;
+      } catch (e) {
+        claimedAt = 0;
+      }
+
+      var TEN_MINUTES_MS = 10 * 60 * 1000;
+      if (claimedAt > 0) {
+        promoCard.classList.add("is-hidden");
+        if (Date.now() - claimedAt < TEN_MINUTES_MS) {
+          retrySoon.style.display = "flex";
+        }
+        return;
+      }
+
+      giftBtn.addEventListener("click", function () {
+        try {
+          localStorage.setItem(PROMO_CONFIG.storageKey, String(Date.now()));
+        } catch (e) {}
+        promoCard.classList.add("is-hidden");
+        claimedNow.style.display = "flex";
+      });
+    })();
+  </script>
+</body>
+</html>
